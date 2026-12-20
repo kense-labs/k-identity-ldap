@@ -18,5 +18,15 @@ fn main() {
     // 03: match bob under root base_dn
     let r2 = identity_ldap::find_entry(dir, "dc=k,dc=io", "uid", "bob", dn);
     assert(r2.ok && dn[..] == "uid=bob,ou=sales,dc=k,dc=io");
+    // diagnostic coverage
+    assert(identity_ldap::ldap_diagnostic(0) == "ok");
+    assert(identity_ldap::ldap_diagnostic(1) == "invalid_base_dn_or_attr");
+    assert(identity_ldap::ldap_diagnostic(2) == "unsafe_ldap_filter_injection");
+    assert(identity_ldap::ldap_diagnostic(3) == "entry_not_found");
+    assert(identity_ldap::ldap_diagnostic(99) == "unknown_ldap_error");
+    assert(identity_ldap::ldap_diagnostic(-1) == "unknown_ldap_error");
+    // edge coverage
+    let e0 = identity_ldap::find_entry(dir, "", "uid", "alice", keep);
+    assert(!e0.ok && e0.rc == 1 && identity_ldap::ldap_diagnostic(e0.rc) == "invalid_base_dn_or_attr");
     print("E2E OK");
 }
