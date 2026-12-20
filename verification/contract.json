@@ -1,0 +1,8 @@
+{
+  "scope": "LDAP 目录条目检索与过滤器注入防护：拦截未转义通配符/括号注入、按 Base DN 子树过滤并匹配属性。",
+  "domain": "安全/注入过滤器值、Base DN 匹配、存在与未知条目组合。",
+  "mutant": [
+    "!core::safe_filter_value(val)",
+    "core::safe_filter_value(val)"
+  ]
+}
