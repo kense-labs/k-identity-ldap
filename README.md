@@ -1,6 +1,6 @@
 # k-identity-ldap
 
-K0489 · 目录查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0489 · 目录查询 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 LDAP 目录条目检索与过滤器注入防护：拦截未转义通配符/括号注入、按 Base DN 子树过滤并匹配属性。
 
@@ -11,7 +11,7 @@ LDAP 目录条目检索与过滤器注入防护：拦截未转义通配符/括�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_ldap;`：
 
 ```sh
-k add kense-labs/k-identity-ldap --version "^0.1.0"
+k add kense-labs/k-identity-ldap --version "^0.1.1"
 k lock
 k audit
 ```

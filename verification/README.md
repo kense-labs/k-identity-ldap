@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `bab93176c479490cf1f10771eb14fed02327d833`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6bc1ab93f9f6b616e10594287c0522f19bb699df`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为LDAP 目录条目检索与过滤器注入防护：拦截未转义通配符/括号注入、按 Base DN 子树过滤并匹配属性。
 - [独立判据及枚举](model.k) 生成 10 个观察值，期望为真的有 3 个，为假的有 7 个。
 - 输入边界为安全/注入过滤器值、Base DN 匹配、存在与未知条目组合。
-- 契约文件 SHA-256 为 `0fa884f31823c674f1bba7f4dca3f30b90a270cc22a420ae682105dadef97d97`。
+- 契约文件 SHA-256 为 `c281420b581e6df2ffc2e3c258f954a1f3f99753942e8085e999c4baa033fb26`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `!core::safe_filter_value(val)` 改为 `core::safe_filter_value(val)` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `!identity_ldap_core::safe_filter_value(val)` 改为 `identity_ldap_core::safe_filter_value(val)` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
