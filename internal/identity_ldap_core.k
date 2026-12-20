@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_ldap_core;
 import std;
 
 fn safe_filter_value(v: const u8[:]) -> bool {

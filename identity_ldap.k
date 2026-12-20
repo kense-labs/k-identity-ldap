@@ -1,6 +1,6 @@
 namespace identity_ldap;
 import std;
-import .internal.core;
+import .internal.identity_ldap_core;
 
 struct LdapSearchResult {
     ok:      bool = false,
@@ -27,7 +27,7 @@ fn find_entry(
     if base_dn.len == 0 || attr.len == 0 {
         return LdapSearchResult { ok: false, rc: 1, .. };
     }
-    if !core::safe_filter_value(val) {
+    if !identity_ldap_core::safe_filter_value(val) {
         return LdapSearchResult { ok: false, rc: 2, .. };
     }
     var want_kv: u8[>..] = [];
@@ -48,7 +48,7 @@ fn find_entry(
                 if bar > 0 && bar + 1 < line.len {
                     let dn = line[..bar];
                     let kv = line[bar + 1..];
-                    if core::ends_with(dn, base_dn) && kv == want_kv[..] {
+                    if identity_ldap_core::ends_with(dn, base_dn) && kv == want_kv[..] {
                         if found == 0 {
                             first_s = start;
                             first_e = start + bar;
