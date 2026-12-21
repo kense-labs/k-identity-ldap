@@ -8,7 +8,7 @@ struct LdapSearchResult {
     matched: i64  = 0,
 }
 
-fn ldap_diagnostic(rc: i64) -> const u8[:] {
+inline fn ldap_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_base_dn_or_attr"; }
     if rc == 2 { return "unsafe_ldap_filter_injection"; }
@@ -64,6 +64,6 @@ fn find_entry(
         return LdapSearchResult { ok: false, rc: 3, .. };
     }
     dn_out.clear();
-    dn_out.append(directory[first_s..first_e]);
+    dn_out.append(identity_ldap_core::_k_sub(directory[..], first_s, first_e));
     return LdapSearchResult { ok: true, rc: 0, matched: found };
 }
